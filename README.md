@@ -1,4 +1,4 @@
-# Kalori Takip — Kalori ve Beslenme Takibi
+# Kalori Hesaplayıcı — Kalori ve Beslenme Takibi
 
 Flutter ve Dart ile geliştirilen Android uygulaması; besin kayıtlarını, kişisel kalori ve makro hedeflerini, su tüketimini ve kilo değişimini tek yerde takip etmeyi kolaylaştırır. Veriler SQLite ile cihazda saklanır.
 
@@ -6,7 +6,21 @@ Flutter ve Dart ile geliştirilen Android uygulaması; besin kayıtlarını, ki�
 
 **[Android APK indir](https://github.com/alidanis61615/Kalori-Takip/releases/latest) · [Ekranlar](#uygulama-ekranları) · [Kurulum](#yerelde-çalıştırma) · [Teknik özet](docs/PORTFOLIO_OVERVIEW.md) · [Test rehberi](TESTING.md)**
 
+## Uygulama ekranları
+
+Android emülatöründe çalışan uygulamadan alınan gerçek arayüz görüntüleri. Gösterilen öğünler, hedefler ve geçmiş kayıtları **kurgusal demo verileridir**. Ekranlar yeniden çalıştırılabilen [Android test akışı](.github/workflows/android-demo.yml) ile oluşturulur.
+
+| Gün özeti | Öğün kayıtları | Dönem analizi |
+| --- | --- | --- |
+| <img src="docs/media/kalori-gun-ozeti.png" alt="Kalori Takip: dört öğün ve 1480 kcal içeren gün özeti" width="230"> | <img src="docs/media/kalori-ogunler.png" alt="Kalori Takip: örnek kayıtlarla dolu öğün listesi" width="230"> | <img src="docs/media/kalori-trendler.png" alt="Kalori Takip: kaydedilmiş günlerle beslenme analizi" width="230"> |
+
+| Haftalık grafik | Hedefler ve yedek |
+| --- | --- |
+| <img src="docs/media/kalori-grafik.png" alt="Kalori Takip: yedi güne ait dolu kalori grafiği" width="230"> | <img src="docs/media/kalori-profil.png" alt="Kalori Takip: kişisel hedefler ve veri yedekleme" width="230"> |
+
 ## Bu portföy sürümündeki katkım
+
+Üniversitede ekip projesi olarak geliştirdiğimiz kalori hesaplayıcının bu deposu, aşağıdaki mobil portföy sürümünü içerir.
 
 Besinlerin porsiyona göre kalori ve makro hesaplarını, SQLite kayıt akışını, su/kilo takibini ve hedef ekranlarını geliştirdim. Ekranları, form bileşenlerini ve veriyi yükleyen controller'ı ayrı dosyalarda düzenledim.
 
@@ -26,18 +40,6 @@ Besinlerin porsiyona göre kalori ve makro hesaplarını, SQLite kayıt akışı
 | Geçersiz yedek ve veritabanı hata durumları | [Doğrulama](test/backup_codec_test.dart) · [SQLite geri yükleme](test/store_backup_test.dart) · [Arayüz akışları](test/home_widget_test.dart) |
 
 Projenin tasarımını ve demo akışını tek sayfada incelemek için [teknik portföy özetine](docs/PORTFOLIO_OVERVIEW.md) bakabilirsiniz.
-
-## Uygulama ekranları
-
-Android emülatöründe çalışan uygulamadan alınan gerçek arayüz görüntüleri. Gösterilen öğünler, hedefler ve geçmiş kayıtları **kurgusal demo verileridir**. Ekranlar yeniden çalıştırılabilen [Android test akışı](.github/workflows/android-demo.yml) ile oluşturulur.
-
-| Gün özeti | Öğün kayıtları | Dönem analizi |
-| --- | --- | --- |
-| <img src="docs/media/kalori-gun-ozeti.png" alt="Kalori Takip: dört öğün ve 1480 kcal içeren gün özeti" width="230"> | <img src="docs/media/kalori-ogunler.png" alt="Kalori Takip: örnek kayıtlarla dolu öğün listesi" width="230"> | <img src="docs/media/kalori-trendler.png" alt="Kalori Takip: kaydedilmiş günlerle beslenme analizi" width="230"> |
-
-| Haftalık grafik | Hedefler ve yedek |
-| --- | --- |
-| <img src="docs/media/kalori-grafik.png" alt="Kalori Takip: yedi güne ait dolu kalori grafiği" width="230"> | <img src="docs/media/kalori-profil.png" alt="Kalori Takip: kişisel hedefler ve veri yedekleme" width="230"> |
 
 ## Kısa Android demosu
 
@@ -106,6 +108,8 @@ Kayıtlar cihazda tutulur; bulut eşitleme veya kullanıcı hesabı bulunmaz. JS
 
 Besin değerleri elle girilir; katalog örnek değerler içerir. Fotoğraftan otomatik besin analizi, barkod tarama ve Health Connect bu sürümde bulunmaz. Uygulama kişisel kayıt takibi içindir.
 
-**İsimlendirme:** Ürün adı Kalori Takip'tir. Flutter proje kimliği `kalori_hesaplayici` olarak korunur.
+**İsimlendirme:** Proje portföyde Kalori Hesaplayıcı olarak yer alır; depo ve uygulama arayüzü Kalori Takip adını kullanır. Flutter proje kimliği `kalori_hesaplayici` olarak korunur.
 
 **Geliştirici:** [Ali Danış](https://github.com/alidanis61615) · Mobil Teknolojileri mezunu, Yazılım Geliştirici
+
+**İletişim:** [LinkedIn](https://www.linkedin.com/in/alidanis61615/) · [alidanis61615@gmail.com](mailto:alidanis61615@gmail.com)
