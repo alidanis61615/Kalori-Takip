@@ -1,0 +1,24 @@
+{
+  "review_date": "2026-10-27",
+  "original_filename": "app-release (10).apk",
+  "application_label": "AI Food Tracker",
+  "package_name": "com.aifoodtrackercoachapp",
+  "version_name": "1.0.7",
+  "version_code": 8,
+  "size_bytes": 84344056,
+  "sha256": "1b883695466404b6094ecb73613a5b75034957bf0196ebeb070e204c83ee21e9",
+  "min_sdk": 26,
+  "target_sdk": 36,
+  "compile_sdk": 36,
+  "abis": [
+    "arm64-v8a",
+    "armeabi-v7a",
+    "x86_64"
+  ],
+  "zip_entries": 741,
+  "zip_crc_check": "passed",
+  "editable_dart_sources_available": false,
+  "runtime_tested": false,
+  "source_update_status": "waiting for Flutter project ZIP",
+  "release_status": "draft; APK asset upload incomplete"
+}

@@ -1,5 +1,13 @@
 # Kalori Hesaplayıcı — Kalori ve Beslenme Takibi
 
+## Yeni sürümün APK incelemesi — 27 Ekim 2026
+
+Paylaşılan **AI Food Tracker 1.0.7** Android paketi incelendi. Besin/porsiyon, fotoğrafla besin ekleme, öğün planlama, yapay zekâ koçu, sağlık raporları ve egzersiz modüllerine ait derlenmiş kod izleri bulundu. **[Teknik inceleme ve kaynak karşılaştırması](docs/APK_REVIEW_1.0.7.md)**.
+
+Yeni APK'nın Flutter proje dosyaları henüz mevcut değil. Bu depodaki `lib/`, `test/`, `pubspec.yaml`, ekran görüntüleri ve test kayıtları **Kalori Takip 1.2.0 kaynak kodlu sürümüne** aittir. Bunları yeni APK ile eşleştirmek için yeni uygulamanın proje ZIP'i gerekir. APK yüklemesi tamamlanana kadar aşağıdaki indirme bağlantısı önceki yayımlanmış sürümü açar.
+
+## Kaynak kodlu sürüm — Kalori Takip 1.2.0
+
 Flutter ve Dart ile geliştirilen Android uygulaması; besin kayıtlarını, kişisel kalori ve makro hedeflerini, su tüketimini ve kilo değişimini tek yerde takip etmeyi kolaylaştırır. Veriler SQLite ile cihazda saklanır.
 
 [![Android build](https://github.com/alidanis61615/Kalori-Takip/actions/workflows/build-apk.yml/badge.svg?branch=main)](https://github.com/alidanis61615/Kalori-Takip/actions/workflows/build-apk.yml)
