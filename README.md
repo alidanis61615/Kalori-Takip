@@ -4,7 +4,7 @@
 
 Paylaşılan **AI Food Tracker 1.0.7** Android paketi incelendi. Besin/porsiyon, fotoğrafla besin ekleme, öğün planlama, yapay zekâ koçu, sağlık raporları ve egzersiz modüllerine ait derlenmiş kod izleri bulundu. **[Teknik inceleme ve kaynak karşılaştırması](docs/APK_REVIEW_1.0.7.md)**.
 
-Yeni APK'nın Flutter proje dosyaları henüz mevcut değil. Bu depodaki `lib/`, `test/`, `pubspec.yaml`, ekran görüntüleri ve test kayıtları **Kalori Takip 1.2.0 kaynak kodlu sürümüne** aittir. Bunları yeni APK ile eşleştirmek için yeni uygulamanın proje ZIP'i gerekir. APK yüklemesi tamamlanana kadar aşağıdaki indirme bağlantısı önceki yayımlanmış sürümü açar.
+Yeni APK'nın Flutter proje dosyaları henüz mevcut değil. Bu depodaki `lib/`, `test/`, `pubspec.yaml`, ekran görüntüleri ve test kayıtları **Kalori Takip 1.2.0 kaynak kodlu sürümüne** aittir. Bunları yeni APK ile eşleştirmek için yeni uygulamanın proje ZIP'i gerekir. 
 
 ## Kaynak kodlu sürüm — Kalori Takip 1.2.0
 
@@ -12,7 +12,7 @@ Flutter ve Dart ile geliştirilen Android uygulaması; besin kayıtlarını, ki�
 
 [![Android build](https://github.com/alidanis61615/Kalori-Takip/actions/workflows/build-apk.yml/badge.svg?branch=main)](https://github.com/alidanis61615/Kalori-Takip/actions/workflows/build-apk.yml)
 
-**[Android APK indir](https://github.com/alidanis61615/Kalori-Takip/releases/latest) · [Ekranlar](#uygulama-ekranları) · [Kurulum](#yerelde-çalıştırma) · [Teknik özet](docs/PORTFOLIO_OVERVIEW.md) · [Test rehberi](TESTING.md)**
+**[Ekranlar](#uygulama-ekranları) · [Kurulum](#yerelde-çalıştırma) · [Teknik özet](docs/PORTFOLIO_OVERVIEW.md) · [Test rehberi](TESTING.md)**
 
 ## Uygulama ekranları
 
@@ -104,11 +104,6 @@ flutter test
 flutter build apk --debug
 ```
 
-## APK indirme
-
-**[GitHub Releases → Android APK indir](https://github.com/alidanis61615/Kalori-Takip/releases/latest)**. **Assets** bölümündeki `Kalori-Takip-Android.apk` dosyasını indirin. Bu kalıcı dosya geçici Actions artefaktının saklama süresine bağlı değildir.
-
-APK analiz ve testlerden sonra derlenir. Bu sürüm, başarılı Android kontrolünde kurulan APK'nın aynısını yayımlar; kaynak commit ve çalışma numarası [doğrulama kaydında](docs/media/verification.json) bulunur. Yayın iş akışı, kaynağın kontrol sonrasında değişmediğini doğrular. APK portföy demosudur; mağaza dağıtımı için ayrı üretim imzası gerekir.
 
 ## Veri ve kapsam
 
