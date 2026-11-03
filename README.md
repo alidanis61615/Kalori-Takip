@@ -10,7 +10,7 @@ Yeni APK'nın Flutter proje dosyaları henüz mevcut değil. Bu depodaki `lib/`,
 
 Flutter ve Dart ile geliştirilen Android uygulaması; besin kayıtlarını, kişisel kalori ve makro hedeflerini, su tüketimini ve kilo değişimini tek yerde takip etmeyi kolaylaştırır. Veriler SQLite ile cihazda saklanır.
 
-[![Android build](https://github.com/alidanis61615/Kalori-Takip/actions/workflows/build-apk.yml/badge.svg?branch=main)](https://github.com/alidanis61615/Kalori-Takip/actions/workflows/build-apk.yml)
+
 
 **[Ekranlar](#uygulama-ekranları) · [Kurulum](#yerelde-çalıştırma) · [Teknik özet](docs/PORTFOLIO_OVERVIEW.md) · [Test rehberi](TESTING.md)**
 
