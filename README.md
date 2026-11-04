@@ -51,7 +51,7 @@ Projenin tasarımını ve demo akışını tek sayfada incelemek için [teknik p
 
 ## Kısa Android demosu
 
-[Çalışan uygulamanın kısa videosunu aç](docs/media/demo-android.mp4). Kayıt Android API 35 emülatöründe, örnek verilerle alınmıştır. [Doğrulama kaydı](docs/media/verification.json) APK'nın kurulduğunu ve uygulama yeniden açıldığında verilerin görünür kaldığını belgeleyen commit'i içerir. Fiziksel telefon kontrolü için [cihaz rehberini](docs/DEVICE_TEST.md) kullanabilirsiniz.
+[Çalışan uygulamanın kısa videosunu aç](docs/media/demo-android.mp4). Kayıt Android API 35 emülatöründe, örnek verilerle alınmıştır.  Fiziksel telefon kontrolü için [cihaz rehberini](docs/DEVICE_TEST.md) kullanabilirsiniz.
 
 ## Özellikler
 
