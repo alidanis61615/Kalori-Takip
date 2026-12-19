@@ -1,5 +1,11 @@
 # Kalori Hesaplayıcı — Kalori ve Beslenme Takibi
 
+## English overview
+
+Kalori Takip is an offline Flutter nutrition tracker with SQLite, calorie and macro calculations, water tracking, trends and validated JSON backups. This repository documents the source-based version and distinguishes it from the separately reviewed APK. See below for setup, testing and individual contributions.
+
+---
+
 ## Yeni sürümün APK incelemesi — 27 Ekim 2026
 
 Paylaşılan **AI Food Tracker 1.0.7** Android paketi incelendi. Besin/porsiyon, fotoğrafla besin ekleme, öğün planlama, yapay zekâ koçu, sağlık raporları ve egzersiz modüllerine ait derlenmiş kod izleri bulundu. **[Teknik inceleme ve kaynak karşılaştırması](docs/APK_REVIEW_1.0.7.md)**.
