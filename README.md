@@ -1,5 +1,11 @@
 # Kalori Hesaplayıcı — Kalori ve Beslenme Takibi
 
+
+
+> **Offline nutrition tracking | Flutter · Dart · SQLite**
+>
+> [Source code](https://github.com/alidanis61615/Kalori-Takip) · [Automated checks](https://github.com/alidanis61615/Kalori-Takip/actions) · [Developer profile](https://github.com/alidanis61615)
+
 ## English overview
 
 Kalori Takip is an offline Flutter nutrition tracker with SQLite, calorie and macro calculations, water tracking, trends and validated JSON backups. This repository documents the source-based version and distinguishes it from the separately reviewed APK. See below for setup, testing and individual contributions.
