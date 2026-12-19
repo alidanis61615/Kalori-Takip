@@ -6,6 +6,12 @@
 >
 > [Source code](https://github.com/alidanis61615/Kalori-Takip) · [Automated checks](https://github.com/alidanis61615/Kalori-Takip/actions) · [Developer profile](https://github.com/alidanis61615)
 
+## Verified quality checks
+
+[Successful GitHub Actions run](https://github.com/alidanis61615/Kalori-Takip/actions/runs/50492304724) — Flutter static analysis and automated tests passed in this recorded run. This is historical CI evidence, not a guarantee for every subsequent commit or a physical-device test.
+
+[Latest CI results](https://github.com/alidanis61615/Kalori-Takip/actions)
+
 ## English overview
 
 Kalori Takip is an offline Flutter nutrition tracker with SQLite, calorie and macro calculations, water tracking, trends and validated JSON backups. This repository documents the source-based version and distinguishes it from the separately reviewed APK. See below for setup, testing and individual contributions.
