@@ -23,6 +23,13 @@
 
 SQLite şeması ve mevcut yedek formatı korunur. Bu, kaynak kodlu portföy sürümünün geliştirmesidir; ayrı AI Food Tracker APK'sının kaynak kodu değildir. Aşağıdaki ekran görüntüleri ve eski doğrulama kayıtları önceki sürüme aittir.
 
+<!-- ANDROID_REFRESH_START -->
+## Android v1.3.0 doğrulaması
+
+Flutter analiz, otomatik test ve yeni APK derlemesi başarılıdır. Yeni gerçek ekran görüntüleri ve yeniden açılış doğrulaması [Android portföy akışı](.github/workflows/android-portfolio-refresh.yml) tamamlandığında burada yayınlanacak; önceki ekranlar aşağıda korunur.
+
+<!-- ANDROID_REFRESH_END -->
+
 ## English overview
 
 Kalori Takip is an offline Flutter nutrition tracker with SQLite, calorie and macro calculations, water tracking, trends and validated JSON backups. This repository documents the source-based version and distinguishes it from the separately reviewed APK. See below for setup, testing and individual contributions.

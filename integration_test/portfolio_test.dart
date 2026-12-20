@@ -77,6 +77,36 @@ void main() {
     await tester.tap(find.text('Profil'));
     await tester.pumpAndSettle();
     await capture('kalori-profil');
+    await tester.tap(find.text('Bugün'));
+    await tester.pumpAndSettle();
+    final calendar = find.widgetWithIcon(TextButton, Icons.calendar_month_outlined);
+    if (calendar.evaluate().isEmpty) {
+      await tester.scrollUntilVisible(calendar, -300,
+        scrollable: find.byType(Scrollable).first);
+    }
+    await tester.ensureVisible(calendar);
+    await tester.tap(calendar);
+    await tester.pumpAndSettle();
+    expect(find.byType(DatePickerDialog), findsOneWidget);
+    await capture('kalori-takvim');
+    Navigator.of(tester.element(find.byType(DatePickerDialog))).pop();
+    await tester.pumpAndSettle();
+    final searchField = find.byWidgetPredicate((widget) =>
+      widget is TextField && widget.decoration?.hintText == 'Kayıtlarda besin ara');
+    await tester.scrollUntilVisible(searchField, 300,
+      scrollable: find.byType(Scrollable).first);
+    await tester.enterText(searchField, 'Yulaf');
+    FocusManager.instance.primaryFocus?.unfocus();
+    await tester.pumpAndSettle();
+    expect(data.visibleFoods.length, 1);
+    await capture('kalori-besin-arama');
+    data.setSearch('');
+    await tester.tap(find.text('Raporlar'));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('Gün raporunu kopyala'), 200,
+      scrollable: find.byType(Scrollable).first);
+    await tester.pumpAndSettle();
+    await capture('kalori-gun-raporu');
     debugPrint('PORTFOLIO_VIDEO_END');
     final backup = await store.exportBackup();
     await store.restoreBackup(await store.validateBackup(backup));
