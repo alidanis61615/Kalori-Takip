@@ -79,12 +79,18 @@ void main() {
     await capture('kalori-profil');
     await tester.tap(find.text('Bugün'));
     await tester.pumpAndSettle();
-    final calendar = find.widgetWithIcon(TextButton, Icons.calendar_month_outlined);
-    if (calendar.evaluate().isEmpty) {
-      await tester.scrollUntilVisible(calendar, -300,
-        scrollable: find.byType(Scrollable).first);
-    }
-    await tester.ensureVisible(calendar);
+    // Returning to Today restores its previous PageStorage scroll offset.
+    // Reset the outer vertical list so the calendar is not under the AppBar.
+    final todayScroll = find.descendant(
+      of: find.byKey(const PageStorageKey('today_tab')),
+      matching: find.byType(Scrollable),
+    ).first;
+    tester.state<ScrollableState>(todayScroll).position.jumpTo(0);
+    await tester.pumpAndSettle();
+    final calendar = find.widgetWithIcon(
+      TextButton, Icons.calendar_month_outlined,
+    ).hitTestable();
+    expect(calendar, findsOneWidget);
     await tester.tap(calendar);
     await tester.pumpAndSettle();
     expect(find.byType(DatePickerDialog), findsOneWidget);
@@ -93,8 +99,10 @@ void main() {
     await tester.pumpAndSettle();
     final searchField = find.byWidgetPredicate((widget) =>
       widget is TextField && widget.decoration?.hintText == 'Kayıtlarda besin ara');
-    await tester.scrollUntilVisible(searchField, 300,
-      scrollable: find.byType(Scrollable).first);
+    await tester.scrollUntilVisible(searchField, 300, scrollable: todayScroll);
+    await Scrollable.ensureVisible(tester.element(searchField), alignment: 0.5);
+    await tester.pumpAndSettle();
+    expect(searchField.hitTestable(), findsOneWidget);
     await tester.enterText(searchField, 'Yulaf');
     FocusManager.instance.primaryFocus?.unfocus();
     await tester.pumpAndSettle();

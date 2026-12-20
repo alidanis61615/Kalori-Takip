@@ -1,4 +1,5 @@
 name: Verified Android portfolio refresh v1.3.0
+# Retry with explicit Today list positioning for emulator calendar interaction.
 on:
   push:
     branches: [main]
