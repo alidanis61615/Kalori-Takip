@@ -24,10 +24,32 @@
 SQLite şeması ve mevcut yedek formatı korunur. Bu, kaynak kodlu portföy sürümünün geliştirmesidir; ayrı AI Food Tracker APK'sının kaynak kodu değildir. Aşağıdaki ekran görüntüleri ve eski doğrulama kayıtları önceki sürüme aittir.
 
 <!-- ANDROID_REFRESH_START -->
-## Android v1.3.0 doğrulaması
+## Güncel Android ekranları — v1.3.0
 
-Flutter analiz, otomatik test ve yeni APK derlemesi başarılıdır. Yeni gerçek ekran görüntüleri ve yeniden açılış doğrulaması [Android portföy akışı](.github/workflows/android-portfolio-refresh.yml) tamamlandığında burada yayınlanacak; önceki ekranlar aşağıda korunur.
+Android API 35 emülatöründe çalışan yeni sürümden alınan gerçek ekranlar. Kayıtlar kurgusal demo verileridir. Release APK kurulmuş ve yeniden açıldıktan sonra kayıtların korunduğu doğrulanmıştır.
 
+[Android doğrulama çalışması](https://github.com/alidanis61615/Kalori-Takip/actions/runs/50648357082) · [APK sürümü](https://github.com/alidanis61615/Kalori-Takip/releases/tag/v1.3.0) · [Doğrulama kaydı](docs/media/v1.3.0/verification.json)
+
+| Gün özeti | Öğün kayıtları |
+| --- | --- |
+| <img src="docs/media/v1.3.0/kalori-gun-ozeti.png" alt="Gün özeti" width="250"> | <img src="docs/media/v1.3.0/kalori-ogunler.png" alt="Öğün kayıtları" width="250"> |
+
+| Trendler | Haftalık grafik |
+| --- | --- |
+| <img src="docs/media/v1.3.0/kalori-trendler.png" alt="Trendler" width="250"> | <img src="docs/media/v1.3.0/kalori-grafik.png" alt="Haftalık grafik" width="250"> |
+
+| Profil | Takvim |
+| --- | --- |
+| <img src="docs/media/v1.3.0/kalori-profil.png" alt="Profil" width="250"> | <img src="docs/media/v1.3.0/kalori-takvim.png" alt="Takvim" width="250"> |
+
+| Besin arama | Günlük rapor |
+| --- | --- |
+| <img src="docs/media/v1.3.0/kalori-besin-arama.png" alt="Besin arama" width="250"> | <img src="docs/media/v1.3.0/kalori-gun-raporu.png" alt="Günlük rapor" width="250"> |
+
+### APK yeniden açıldığında
+<img src="docs/media/v1.3.0/reopened-release.png" alt="Release APK yeniden açıldığında" width="250">
+
+Fiziksel cihaz testi yapılmamıştır.
 <!-- ANDROID_REFRESH_END -->
 
 ## English overview

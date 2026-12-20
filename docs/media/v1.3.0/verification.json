@@ -1,0 +1,14 @@
+{
+  "app": "Kalori Takip",
+  "commit": "7a8bd4a898ea02b1d94adf9cd9e93104fc055173",
+  "platform": "Android API 35 emulator",
+  "data": "fictional portfolio sample records",
+  "checks": [
+    "integration workflow passed",
+    "production APK installed with adb -r",
+    "application force-stopped and relaunched",
+    "saved data visible after restart"
+  ],
+  "apk_sha256": "ad46dd7983278d658a726ad814b017c911bd65ffa81814446dff9dc33c0885a5",
+  "workflow_run": "50648357082"
+}
