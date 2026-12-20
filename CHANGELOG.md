@@ -1,3 +1,8 @@
+## 1.3.0
+
+- Takvim, kayıt arama, panoya günlük rapor, favori düzenleme.
+- Atomik öğün kopyalama ve eski veri yanıtı koruması.
+
 # Sürüm notları
 
 ## 1.2.0 — 14 Ekim 2026

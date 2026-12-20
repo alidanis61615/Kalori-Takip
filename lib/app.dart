@@ -15,6 +15,14 @@ class CalorieApp extends StatelessWidget {
       useMaterial3: true,
       scaffoldBackgroundColor: const Color(0xFFF5F7F5),
       colorScheme: ColorScheme.fromSeed(seedColor: green),
+      appBarTheme: const AppBarTheme(
+        backgroundColor: Color(0xFFF5F7F5),
+        centerTitle: false,
+      ),
+      inputDecorationTheme: const InputDecorationTheme(
+        filled: true,
+        fillColor: Color(0xFFF0F5F1),
+      ),
     ),
     home: Home(controller: controller),
   );

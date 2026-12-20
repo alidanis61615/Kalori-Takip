@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import '../../services/nutrition_report.dart';
 
 import '../../controllers/nutrition_controller.dart';
 import '../../controllers/nutrition_actions.dart';
@@ -79,6 +81,25 @@ class ReportsTab extends StatelessWidget {
               const SizedBox(height: 8),
               const Text(
                 'Bu rapor yalnızca manuel kaydedilen öğün ve su verilerini içerir.',
+              ),
+              const SizedBox(height: 12),
+              OutlinedButton.icon(
+                icon: const Icon(Icons.copy_outlined),
+                label: const Text('Gün raporunu kopyala'),
+                onPressed: () async {
+                  try {
+                    await Clipboard.setData(ClipboardData(text: nutritionReport(
+                      date: selected, foods: foods, water: water,
+                    )));
+                    if (context.mounted) {
+                      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+                        content: Text('Kişisel rapor panoya kopyalandı.'),
+                      ));
+                    }
+                  } catch (error) {
+                    actions.reportError(error);
+                  }
+                },
               ),
             ],
           ),
@@ -227,7 +248,7 @@ class ReportsTab extends StatelessWidget {
               ),
               const SizedBox(height: 12),
               ...List.generate(7, (i) {
-                final d = DateTime.now().subtract(Duration(days: 6 - i));
+                final d = DateTime(selected.year, selected.month, selected.day - 6 + i);
                 final group = foods.where((f) => f.date == day(d)).toList();
                 final total = group.fold<double>(0, (a, f) => a + f.energy);
                 return Padding(

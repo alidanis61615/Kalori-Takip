@@ -99,27 +99,11 @@ class _HomeState extends State<Home> {
   }
 
   Future<void> addFromSaved(Food food) async {
-    try {
-      await data.store.add(
-        Food(
-          name: food.name,
-          meal: 'Kahvaltı',
-          date: day(selected),
-          grams: food.grams,
-          kcal: food.kcal,
-          protein: food.protein,
-          carbs: food.carbs,
-          fat: food.fat,
-        ),
-      );
-      await reload();
-      if (mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text('${food.name} eklendi')));
-      }
-    } catch (e) {
-      fail(e);
-    }
+    await addFood(Food(
+      name: food.name, meal: food.meal, date: day(selected),
+      grams: food.grams, kcal: food.kcal, protein: food.protein,
+      carbs: food.carbs, fat: food.fat,
+    ));
   }
 
   Future<void> savedFoods() async {
@@ -201,7 +185,7 @@ class _HomeState extends State<Home> {
       builder: (ctx) => AlertDialog(
         title: const Text('Yarının öğün planı'),
         content: Text(
-          '${current.length} öğün $tomorrow tarihine plan olarak kopyalanacak. ${existing.isNotEmpty ? "Yarın için mevcut ${existing.length} kayıt korunacak." : ""} Planlanan öğünler, tüketildi olarak değil günlük kayıt olarak sayılır.',
+          '${current.length} öğün $tomorrow tarihine plan olarak kopyalanacak. ${existing.isNotEmpty ? "Yarın için mevcut ${existing.length} kayıt korunacak." : ""} Kopyalar günlük kayıtlara dahil edilir; tüketilmeyen kayıtları düzenleyebilir veya silebilirsin.',
         ),
         actions: [
           TextButton(
@@ -217,20 +201,11 @@ class _HomeState extends State<Home> {
     );
     if (ok != true) return;
     try {
-      for (final f in current) {
-        await data.store.add(
-          Food(
-            name: f.name,
-            meal: f.meal,
-            date: tomorrow,
-            grams: f.grams,
-            kcal: f.kcal,
-            protein: f.protein,
-            carbs: f.carbs,
-            fat: f.fat,
-          ),
-        );
-      }
+      await data.store.addFoods(current.map((f) => Food(
+        name: f.name, meal: f.meal, date: tomorrow,
+        grams: f.grams, kcal: f.kcal, protein: f.protein,
+        carbs: f.carbs, fat: f.fat,
+      )).toList());
       await reload();
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -359,8 +334,7 @@ class _HomeState extends State<Home> {
               tooltip: 'Bugüne dön',
               icon: const Icon(Icons.today_outlined),
               onPressed: () {
-                data.selected = DateTime.now();
-                data.reload();
+                data.selectDay(DateTime.now());
               },
             ),
         ],

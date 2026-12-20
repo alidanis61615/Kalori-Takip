@@ -17,6 +17,8 @@ class NutritionController extends ChangeNotifier {
   int tab = 0, water = 0, trendDays = 30;
   double target = 2200, pt = 120, ct = 260, ft = 70, waterGoal = 2000;
   String filter = 'Tümü';
+  String search = '';
+  int _revision = 0;
   String? error;
   bool loaded = false;
   bool _disposed = false;
@@ -52,25 +54,41 @@ class NutritionController extends ChangeNotifier {
     _changed();
   }
 
+  void setSearch(String value) {
+    search = value;
+    _changed();
+  }
+
+  List<Food> get visibleFoods => today.where((food) {
+    final query = search.trim().toLowerCase();
+    return (filter == 'Tümü' || food.meal == filter) &&
+        food.name.toLowerCase().contains(query);
+  }).toList();
+
+  Future<void> selectDay(DateTime date) async {
+    selected = DateTime(date.year, date.month, date.day);
+    await reload();
+  }
+
   void setTrendDays(int value) {
     trendDays = value;
     _changed();
   }
 
   Future<void> changeDay(int delta) async {
-    selected = selected.add(Duration(days: delta));
-    await reload();
+    await selectDay(DateTime(selected.year, selected.month, selected.day + delta));
   }
 
   Future<void> reload() async {
     final requestedDay = day(selected);
+    final revision = ++_revision;
     try {
       final entries = await store.foods();
       final waterValue = await store.water(requestedDay);
       final records = await store.weights();
       final history = await store.waterHistory();
       final settings = await Future.wait(settingKeys.map(store.getSetting));
-      if (_disposed || requestedDay != day(selected)) return;
+      if (_disposed || revision != _revision || requestedDay != day(selected)) return;
       foods = entries;
       water = waterValue;
       weights = records;
@@ -83,6 +101,7 @@ class NutritionController extends ChangeNotifier {
       error = null;
       loaded = true;
     } catch (_) {
+      if (_disposed || revision != _revision) return;
       error = 'Veriler yüklenemedi. Yeniden deneyebilirsiniz.';
     }
     _changed();

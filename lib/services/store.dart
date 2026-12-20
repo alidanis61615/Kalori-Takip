@@ -157,6 +157,15 @@ class Store {
     await (await db).insert('food_entries', f.toMap());
   }
 
+  Future<void> addFoods(List<Food> entries) async {
+    final database = await db;
+    await database.transaction((txn) async {
+      for (final food in entries) {
+        await txn.insert('food_entries', food.toMap());
+      }
+    });
+  }
+
   Future<List<Food>> favorites() async =>
       (await (await db).query('favorites', orderBy: 'name COLLATE NOCASE'))
           .map(

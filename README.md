@@ -12,6 +12,17 @@
 
 [Latest CI results](https://github.com/alidanis61615/Kalori-Takip/actions)
 
+## Yeni kaynak sürümü — Günlük kayıt deneyimi
+
+- **Takvim:** Seçili tarihi takvimden doğrudan aç; gün değişimindeki eski veri yanıtları artık yok sayılır.
+- **Kayıt arama:** Öğün ve besin adı filtrelerini birlikte kullan; günün toplamları değişmez.
+- **Gün raporu:** Kayıtlı öğün, enerji, makrolar ve su özetini kendi isteğinle panoya kopyala. Eksik kayıtlar tüketim olmadığını göstermez; öneri veya tıbbi değerlendirme sunulmaz.
+- **Favoriler:** Porsiyon ve öğün düzenleyicisinden onaylayarak ekle.
+- **Öğün kopyalama:** Tüm kayıtları tek SQLite transaction içinde ekle; kısmi kaydetmeyi önle. Kopyalanan kayıtların günlük toplamlara dahil olduğu açıkça belirtilir.
+- Seçili güne göre rapor tarihleri ve arayüz düzeni iyileştirildi.
+
+SQLite şeması ve mevcut yedek formatı korunur. Bu, kaynak kodlu portföy sürümünün geliştirmesidir; ayrı AI Food Tracker APK'sının kaynak kodu değildir. Aşağıdaki ekran görüntüleri ve eski doğrulama kayıtları önceki sürüme aittir.
+
 ## English overview
 
 Kalori Takip is an offline Flutter nutrition tracker with SQLite, calorie and macro calculations, water tracking, trends and validated JSON backups. This repository documents the source-based version and distinguishes it from the separately reviewed APK. See below for setup, testing and individual contributions.
@@ -22,7 +33,7 @@ Kalori Takip is an offline Flutter nutrition tracker with SQLite, calorie and ma
 
 Paylaşılan **AI Food Tracker 1.0.7** Android paketi incelendi. Besin/porsiyon, fotoğrafla besin ekleme, öğün planlama, yapay zekâ koçu, sağlık raporları ve egzersiz modüllerine ait derlenmiş kod izleri bulundu. **[Teknik inceleme ve kaynak karşılaştırması](docs/APK_REVIEW_1.0.7.md)**.
 
-Yeni APK'nın Flutter proje dosyaları henüz mevcut değil. Bu depodaki `lib/`, `test/`, `pubspec.yaml`, ekran görüntüleri ve test kayıtları **Kalori Takip 1.2.0 kaynak kodlu sürümüne** aittir. Bunları yeni APK ile eşleştirmek için yeni uygulamanın proje ZIP'i gerekir. 
+Yeni APK'nın Flutter proje dosyaları henüz mevcut değil. Bu depodaki `lib/`, `test/`, `pubspec.yaml` kaynak kodlu Kalori Takip portföy sürümüne aittir; eski ekran görüntüleri ve test kayıtları 1.2.0 sürümünü belgeler. Bunları yeni APK ile eşleştirmek için yeni uygulamanın proje ZIP'i gerekir. 
 
 ## Kaynak kodlu sürüm — Kalori Takip 1.2.0
 

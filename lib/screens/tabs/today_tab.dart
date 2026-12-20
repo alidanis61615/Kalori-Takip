@@ -35,7 +35,7 @@ class TodayTab extends StatelessWidget {
             Text(data.error!, style: const TextStyle(color: Colors.red)),
           ),
 
-        const Text('Küçük adımlar, düzenli ilerleme.'),
+        Text('Beslenme günlüğü', style: Theme.of(context).textTheme.headlineSmall),
         const SizedBox(height: 16),
         NutritionCard(
           Row(
@@ -47,7 +47,23 @@ class TodayTab extends StatelessWidget {
                 },
                 icon: const Icon(Icons.chevron_left),
               ),
-              Text(day(selected), style: const TextStyle(fontSize: 18)),
+              Flexible(child: TextButton.icon(
+                icon: const Icon(Icons.calendar_month_outlined),
+                label: Text(day(selected)),
+                onPressed: () async {
+                  final first = DateTime(1900);
+                  final last = DateTime(2200);
+                  final initial = selected.isBefore(first) || selected.isAfter(last)
+                      ? DateTime.now() : selected;
+                  final picked = await showDatePicker(
+                    context: context,
+                    initialDate: initial,
+                    firstDate: first,
+                    lastDate: last,
+                  );
+                  if (picked != null) await data.selectDay(picked);
+                },
+              )),
               IconButton(
                 onPressed: () async {
                   await data.changeDay(1);
@@ -123,16 +139,22 @@ class TodayTab extends StatelessWidget {
                       .toList(),
                 ),
               ),
-              if (today
-                  .where((f) => filter == 'Tümü' || f.meal == filter)
-                  .isEmpty)
+              const SizedBox(height: 12),
+              TextFormField(
+                initialValue: data.search,
+                decoration: const InputDecoration(
+                  prefixIcon: Icon(Icons.search),
+                  hintText: 'Kayıtlarda besin ara',
+                  border: OutlineInputBorder(),
+                ),
+                onChanged: data.setSearch,
+              ),
+              if (data.visibleFoods.isEmpty)
                 const Padding(
                   padding: EdgeInsets.all(16),
-                  child: Text('Bu öğün için henüz kayıt yok.'),
+                  child: Text('Bu filtrede kayıt bulunamadı.'),
                 ),
-              ...today
-                  .where((f) => filter == 'Tümü' || f.meal == filter)
-                  .map(
+              ...data.visibleFoods.map(
                     (f) => ListTile(
                       contentPadding: EdgeInsets.zero,
                       title: Text(f.name),
