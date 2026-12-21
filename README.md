@@ -21,7 +21,7 @@
 - **Öğün kopyalama:** Tüm kayıtları tek SQLite transaction içinde ekle; kısmi kaydetmeyi önle. Kopyalanan kayıtların günlük toplamlara dahil olduğu açıkça belirtilir.
 - Seçili güne göre rapor tarihleri ve arayüz düzeni iyileştirildi.
 
-SQLite şeması ve mevcut yedek formatı korunur. Bu, kaynak kodlu portföy sürümünün geliştirmesidir; ayrı AI Food Tracker APK'sının kaynak kodu değildir. Aşağıdaki ekran görüntüleri ve eski doğrulama kayıtları önceki sürüme aittir.
+SQLite şeması ve mevcut yedek formatı korunur. Bu, kaynak kodlu portföy sürümünün geliştirmesidir; ayrı AI Food Tracker APK'sının kaynak kodu değildir. v1.3.0 sürümünün aşağıdaki ekranları ve release APK’sı [Android doğrulama çalışmasında](https://github.com/alidanis61615/Kalori-Takip/actions/runs/50648357082) başarıyla doğrulanmıştır; ayrı AI Food Tracker APK ile karıştırılmamalıdır.
 
 <!-- ANDROID_REFRESH_START -->
 ## Güncel Android ekranları — v1.3.0
@@ -64,15 +64,15 @@ Paylaşılan **AI Food Tracker 1.0.7** Android paketi incelendi. Besin/porsiyon,
 
 Yeni APK'nın Flutter proje dosyaları henüz mevcut değil. Bu depodaki `lib/`, `test/`, `pubspec.yaml` kaynak kodlu Kalori Takip portföy sürümüne aittir; eski ekran görüntüleri ve test kayıtları 1.2.0 sürümünü belgeler. Bunları yeni APK ile eşleştirmek için yeni uygulamanın proje ZIP'i gerekir. 
 
-## Kaynak kodlu sürüm — Kalori Takip 1.2.0
+## Önceki kaynak sürümü arşivi — Kalori Takip 1.2.0
 
 Flutter ve Dart ile geliştirilen Android uygulaması; besin kayıtlarını, kişisel kalori ve makro hedeflerini, su tüketimini ve kilo değişimini tek yerde takip etmeyi kolaylaştırır. Veriler SQLite ile cihazda saklanır.
 
 
 
-**[Ekranlar](#uygulama-ekranları) · [Kurulum](#yerelde-çalıştırma) · [Teknik özet](docs/PORTFOLIO_OVERVIEW.md) · [Test rehberi](TESTING.md)**
+**[Güncel ekranlar](#güncel-android-ekranları--v130) · [Kurulum](#yerelde-çalıştırma) · [Teknik özet](docs/PORTFOLIO_OVERVIEW.md) · [Test rehberi](TESTING.md)**
 
-## Uygulama ekranları
+## Önceki sürüm arşivi — uygulama ekranları
 
 Android emülatöründe çalışan uygulamadan alınan gerçek arayüz görüntüleri. Gösterilen öğünler, hedefler ve geçmiş kayıtları **kurgusal demo verileridir**. Ekranlar yeniden çalıştırılabilen [Android test akışı](.github/workflows/android-demo.yml) ile oluşturulur.
 
