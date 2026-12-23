@@ -226,19 +226,25 @@ class Store {
   }
 
   Future<void> addWater(String date, int ml) async {
-    final total = await water(date) + ml;
-    await (await db).insert('water_entries', {
-      'day': date,
-      'ml': total,
-    }, conflictAlgorithm: ConflictAlgorithm.replace);
+    if (ml <= 0) throw ArgumentError('Su miktarı pozitif olmalı');
+    final database = await db;
+    await database.transaction((txn) async {
+      final rows = await txn.query('water_entries', where: 'day=?', whereArgs: [date]);
+      final total = (rows.isEmpty ? 0 : rows.first['ml'] as int) + ml;
+      await txn.insert('water_entries', {'day': date, 'ml': total},
+        conflictAlgorithm: ConflictAlgorithm.replace);
+    });
   }
 
   Future<void> removeWater(String date, int ml) async {
-    final total = ((await water(date)) - ml).clamp(0, 1000000);
-    await (await db).insert('water_entries', {
-      'day': date,
-      'ml': total,
-    }, conflictAlgorithm: ConflictAlgorithm.replace);
+    if (ml <= 0) throw ArgumentError('Su miktarı pozitif olmalı');
+    final database = await db;
+    await database.transaction((txn) async {
+      final rows = await txn.query('water_entries', where: 'day=?', whereArgs: [date]);
+      final current = rows.isEmpty ? 0 : rows.first['ml'] as int;
+      await txn.insert('water_entries', {'day': date, 'ml': (current - ml).clamp(0, current)},
+        conflictAlgorithm: ConflictAlgorithm.replace);
+    });
   }
 
   Future<String?> getSetting(String key) async {

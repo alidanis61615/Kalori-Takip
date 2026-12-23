@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../models/food.dart';
+import '../models/portion_input.dart';
 import '../services/backup_codec.dart';
 import 'nutrition_widgets.dart';
 
@@ -37,10 +38,19 @@ class _FoodEditorState extends State<FoodEditor> {
     super.dispose();
   }
 
+  PortionInput? get preview => PortionInput.parse(
+    [grams, kcal, protein, carbs, fat].map((controller) => controller.text).toList(),
+  );
+
   void save() {
     if (!form.currentState!.validate()) return;
-    double value(TextEditingController c) =>
-        double.parse(c.text.replaceAll(',', '.'));
+    final input = preview;
+    if (input == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Porsiyon hesaplaması sayı sınırını aşıyor.')),
+      );
+      return;
+    }
     Navigator.pop(
       context,
       Food(
@@ -48,11 +58,11 @@ class _FoodEditorState extends State<FoodEditor> {
         name: name.text.trim(),
         meal: meal,
         date: widget.food?.id == null ? widget.date : widget.food!.date,
-        grams: value(grams),
-        kcal: value(kcal),
-        protein: value(protein),
-        carbs: value(carbs),
-        fat: value(fat),
+        grams: input.grams,
+        kcal: input.kcal,
+        protein: input.protein,
+        carbs: input.carbs,
+        fat: input.fat,
       ),
     );
   }
@@ -67,6 +77,7 @@ class _FoodEditorState extends State<FoodEditor> {
     ),
     child: Form(
       key: form,
+      onChanged: () => setState(() {}),
       child: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -98,6 +109,11 @@ class _FoodEditorState extends State<FoodEditor> {
             numberField(protein, 'Protein (g / 100 g)'),
             numberField(carbs, 'Karbonhidrat (g / 100 g)'),
             numberField(fat, 'Yağ (g / 100 g)'),
+            const SizedBox(height: 12),
+            if (preview case final input?) ...[
+              Text('Porsiyon: ${input.toFood(name: "", date: widget.date).energy.toStringAsFixed(1)} kcal'),
+              const SizedBox(height: 8),
+            ] else const Text('Hesaplamak için geçerli porsiyon ve etiket değerleri girin.'),
             const SizedBox(height: 16),
             FilledButton(onPressed: save, child: const Text('Kaydet')),
           ],

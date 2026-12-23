@@ -10,6 +10,7 @@ import '../widgets/food_editor.dart';
 import '../widgets/goal_editor.dart';
 import '../widgets/weight_editor.dart';
 import '../widgets/catalog_sheet.dart';
+import 'portion_calculator.dart';
 import 'tabs/today_tab.dart';
 import 'tabs/trends_tab.dart';
 import 'tabs/reports_tab.dart';
@@ -84,6 +85,13 @@ class _HomeState extends State<Home> {
     } catch (error) {
       fail(error);
     }
+  }
+
+  Future<void> openCalculator() async {
+    final food = await Navigator.of(context).push<Food>(
+      MaterialPageRoute(builder: (_) => PortionCalculator(date: day(selected))),
+    );
+    if (food != null && mounted) await addFood(food);
   }
 
   Future<void> searchCatalog() async {
@@ -329,6 +337,11 @@ class _HomeState extends State<Home> {
           ],
         ),
         actions: [
+          IconButton(
+            tooltip: 'Porsiyon hesaplayıcı',
+            icon: const Icon(Icons.calculate_outlined),
+            onPressed: openCalculator,
+          ),
           if (data.tab == 0)
             IconButton(
               tooltip: 'Bugüne dön',

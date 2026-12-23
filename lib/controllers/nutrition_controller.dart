@@ -59,10 +59,12 @@ class NutritionController extends ChangeNotifier {
     _changed();
   }
 
+  String _searchKey(String value) => value.replaceAll('İ', 'i').replaceAll('I', 'ı').toLowerCase();
+
   List<Food> get visibleFoods => today.where((food) {
-    final query = search.trim().toLowerCase();
+    final query = _searchKey(search.trim());
     return (filter == 'Tümü' || food.meal == filter) &&
-        food.name.toLowerCase().contains(query);
+        _searchKey(food.name).contains(query);
   }).toList();
 
   Future<void> selectDay(DateTime date) async {

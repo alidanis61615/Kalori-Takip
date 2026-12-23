@@ -115,6 +115,25 @@ void main() {
       scrollable: find.byType(Scrollable).first);
     await tester.pumpAndSettle();
     await capture('kalori-gun-raporu');
+    await tester.tap(find.byTooltip('Porsiyon hesaplayıcı'));
+    await tester.pumpAndSettle();
+    final portionGrams = find.byKey(const ValueKey('portion-field-0'));
+    final portionEnergy = find.byKey(const ValueKey('portion-field-1'));
+    await tester.scrollUntilVisible(portionGrams, 200,
+      scrollable: find.byType(Scrollable).first);
+    await tester.enterText(portionGrams, '150');
+    await tester.scrollUntilVisible(portionEnergy, 200,
+      scrollable: find.byType(Scrollable).first);
+    await tester.enterText(portionEnergy, '60,5');
+    FocusManager.instance.primaryFocus?.unfocus();
+    await tester.pumpAndSettle();
+    tester.state<ScrollableState>(find.byType(Scrollable).first).position.jumpTo(0);
+    await tester.pumpAndSettle();
+    expect(find.text('90.8 kcal'), findsOneWidget);
+    expect(data.today.length, 4);
+    await capture('kalori-porsiyon-hesaplayici');
+    Navigator.of(tester.element(find.byKey(const ValueKey('portion-energy')))).pop();
+    await tester.pumpAndSettle();
     debugPrint('PORTFOLIO_VIDEO_END');
     final backup = await store.exportBackup();
     await store.restoreBackup(await store.validateBackup(backup));

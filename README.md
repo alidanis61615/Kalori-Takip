@@ -12,6 +12,13 @@
 
 [Latest CI results](https://github.com/alidanis61615/Kalori-Takip/actions)
 
+## v1.4.0 geliştirme önizlemesi — Porsiyon hesaplayıcı
+
+- Ana ekranın hesap makinesi simgesinden bağımsız etiket/porsiyon hesaplayıcı: enerji ve makrolar anlık hesaplanır.
+- Virgüllü ondalık, negatif, sonsuz ve taşan sonuç kontrolleri; onay olmadan öğün kaydedilmez.
+- Öğün düzenleyicisinde canlı porsiyon özeti, Türkçe arama ve eşzamanlı su kayıtlarında transaction.
+- Bu dalın Android doğrulama çalışması sonuçlanana kadar aşağıdaki v1.3.0 APK ve ekranlar son doğrulanmış sürümdür. Yeni APK henüz yayımlanmadı.
+
 ## Yeni kaynak sürümü — Günlük kayıt deneyimi
 
 - **Takvim:** Seçili tarihi takvimden doğrudan aç; gün değişimindeki eski veri yanıtları artık yok sayılır.

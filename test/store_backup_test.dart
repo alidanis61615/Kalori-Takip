@@ -54,6 +54,13 @@ void main() {
     expect((await store.foods()).single.name, 'Korunacak');
     expect(await store.water('2026-10-14'), 500);
   });
+  test('Eşzamanlı su ekleme kaydı kaybetmez ve çıkarma sıfırda durur', () async {
+    await store.db;
+    await Future.wait([store.addWater('2026-10-14', 250), store.addWater('2026-10-14', 100)]);
+    expect(await store.water('2026-10-14'), 350);
+    await Future.wait([store.removeWater('2026-10-14', 100), store.removeWater('2026-10-14', 500)]);
+    expect(await store.water('2026-10-14'), 0);
+  });
   test('JSON yedek SQLite verilerini ve hedeflerini geri getirir', () async {
     await store.add(original());
     await store.addWater('2026-10-14', 500);
